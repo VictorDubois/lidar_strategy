@@ -48,8 +48,11 @@ ament_target_dependencies(lidar_strategy_node rclcpp geometry_msgs std_msgs sens
 
 install(TARGETS lidar_strategy_node
   DESTINATION lib/${PROJECT_NAME})
+# include/krabilib is a symlink to goal_strategy's headers (installed by goal_strategy):
+# installing it again fails in a non --symlink-install build (e.g. cross-build)
 install(DIRECTORY include/
-  DESTINATION include)
+  DESTINATION include
+  PATTERN "krabilib" EXCLUDE)
 install(DIRECTORY launch
   DESTINATION share/${PROJECT_NAME})
 
